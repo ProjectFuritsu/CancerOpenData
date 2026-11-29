@@ -4,7 +4,7 @@
     "title": "Hospitals",
     "description": "Hospitals with cancer services in Davao City: services, schedules, fees and the programs they accept.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-11-28",
+    "lastUpdated": "2026-11-29",
     "recordCount": 3,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -24,23 +24,7 @@
       ],
       "description": "The Southern Philippines Medical Center is the largest government hospital under the Department of Health of the Republic of the Philippines. It is located at the JP Laurel Ave, Bajada, Davao City. It began as the Davao Medical Center. Its name was changed on November 19, 2009, by Republic Act 9792.",
       "type": "Public Institution",
-      "contacts": [
-        {
-          "contactID": 1,
-          "type": "Landline",
-          "contactDetails": "(082) 227-2731"
-        },
-        {
-          "contactID": 2,
-          "type": "Other",
-          "contactDetails": "TELEFAX: (082) 221-7029"
-        },
-        {
-          "contactID": 3,
-          "type": "Email",
-          "contactDetails": "coh.spmc@gmail.com"
-        }
-      ],
+      "contacts": [],
       "branches": [
         {
           "branchID": 1,
@@ -61,7 +45,23 @@
               "timeOut": "5:00 pm"
             }
           ],
-          "contacts": []
+          "contacts": [
+            {
+              "contactID": 1,
+              "type": "Landline",
+              "contactDetails": "(082) 227-2731"
+            },
+            {
+              "contactID": 2,
+              "type": "Other",
+              "contactDetails": "TELEFAX: (082) 221-7029"
+            },
+            {
+              "contactID": 3,
+              "type": "Email",
+              "contactDetails": "coh.spmc@gmail.com"
+            }
+          ]
         }
       ],
       "services": [
@@ -659,7 +659,7 @@
     {
       "id": 2,
       "name": "Davao Doctors Hospital",
-      "bgImageURL": "",
+      "bgImageURL": "/images/HealthInstitution/davao-doc.jpg",
       "sources": [
         "https://ddh.com.ph/",
         "https://ddh.com.ph/about-us/"
@@ -669,21 +669,6 @@
       "contacts": [
         {
           "contactID": 1,
-          "type": "Landline",
-          "contactDetails": "(+6382) 222-8000"
-        },
-        {
-          "contactID": 2,
-          "type": "Landline",
-          "contactDetails": "(+6382) 222 - 7948"
-        },
-        {
-          "contactID": 3,
-          "type": "Email",
-          "contactDetails": "info@ddh.com.ph"
-        },
-        {
-          "contactID": 4,
           "type": "Facebook",
           "contactDetails": "https://www.facebook.com/DavaoDoctorsHospital/"
         }
@@ -694,10 +679,26 @@
           "branchName": null,
           "location": "118 E. Quirino Avenue, Davao City Philippines 8000",
           "landmark": null,
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "schedule": [],
-          "contacts": []
+          "contacts": [
+            {
+              "contactID": 1,
+              "type": "Landline",
+              "contactDetails": "(+6382) 222-8000"
+            },
+            {
+              "contactID": 2,
+              "type": "Landline",
+              "contactDetails": "(+6382) 222 - 7948"
+            },
+            {
+              "contactID": 3,
+              "type": "Email",
+              "contactDetails": "info@ddh.com.ph"
+            }
+          ]
         }
       ],
       "services": [
@@ -930,7 +931,7 @@
     {
       "id": 3,
       "name": "Brokenshire Medical Center",
-      "bgImageURL": "",
+      "bgImageURL": "/images/HealthInstitution/brokenshire.jpg",
       "sources": [
         "https://brokenshiremed.com/"
       ],
