@@ -24,7 +24,6 @@
       ],
       "description": "The Southern Philippines Medical Center is the largest government hospital under the Department of Health of the Republic of the Philippines. It is located at the JP Laurel Ave, Bajada, Davao City. It began as the Davao Medical Center. Its name was changed on November 19, 2009, by Republic Act 9792.",
       "type": "Public Institution",
-      "contacts": [],
       "branches": [
         {
           "branchID": 1,
@@ -666,13 +665,6 @@
       ],
       "description": "Davao Doctors Hospital soon opened its doors to the public in 1969, starting with a 50-bed capacity. Over time, DDH continued to foster many other firsts in the region as its Radiation Oncology Department became fully operational, among other notable innovations.",
       "type": "Private Institution",
-      "contacts": [
-        {
-          "contactID": 1,
-          "type": "Facebook",
-          "contactDetails": "https://www.facebook.com/DavaoDoctorsHospital/"
-        }
-      ],
       "branches": [
         {
           "branchID": 1,
@@ -697,6 +689,11 @@
               "contactID": 3,
               "type": "Email",
               "contactDetails": "info@ddh.com.ph"
+            },
+            {
+              "contactID": 4,
+              "type": "Facebook",
+              "contactDetails": "https://www.facebook.com/DavaoDoctorsHospital/"
             }
           ]
         }
@@ -937,13 +934,6 @@
       ],
       "description": "Private mission hospital in Davao City. It opened a Chemotherapy and Infusion Unit on March 9, 2026, and has medical, surgical and urologic oncologists. In January 2026 it performed its first laparoscopic radical cystectomy for bladder cancer.",
       "type": "Private Institution",
-      "contacts": [
-        {
-          "contactID": 1,
-          "type": "Facebook",
-          "contactDetails": "https://www.facebook.com/brokenshiremedicalcenter/"
-        }
-      ],
       "branches": [
         {
           "branchID": 1,
@@ -968,6 +958,11 @@
               "contactID": 3,
               "type": "Email",
               "contactDetails": "info@brokenshire.org"
+            },
+            {
+              "contactID": 4,
+              "type": "Facebook",
+              "contactDetails": "https://www.facebook.com/brokenshiremedicalcenter/"
             }
           ]
         }

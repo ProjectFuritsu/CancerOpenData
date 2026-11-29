@@ -6,6 +6,9 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 
 ## Unreleased
 
+### Schema (breaking, v2 HealthInstitution)
+- Hospitals no longer have institution-level `contacts`: the field is removed from the HealthInstitution schema and data. All contacts are in `branches[].contacts`. The Facebook pages of Davao Doctors Hospital (#2) and Brokenshire Medical Center (#3) moved there (same values); SPMC had none left. Apps that read `healthInsti[].contacts` must read `branches[].contacts` instead. FinancialInstitution and Accommodation keep their institution `contacts`.
+
 ### API
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
