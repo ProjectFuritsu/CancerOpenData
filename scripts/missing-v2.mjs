@@ -32,7 +32,8 @@ function section(dataset, records, fn) {
 }
 
 const insti = (dataset, r, extra) => [
-  ...check(dataset, r.name, r, ["bgImageURL", "contacts"]),
+  // Hospitals have no institution-level contacts (all are in branches since 2026-11-29).
+  ...check(dataset, r.name, r, "contacts" in r ? ["bgImageURL", "contacts"] : ["bgImageURL"]),
   ...r.branches.flatMap((b) => check(dataset, r.name, b, ["branchName", "latitude", "longitude", "schedule", "contacts"], `Branch ${b.branchID} › `)),
   ...extra,
 ];

@@ -107,10 +107,6 @@
           "type": {
             "type": "string"
           },
-          "contacts": {
-            "$ref": "#/$defs/contacts",
-            "description": "Main contacts of the whole institution, e.g. a national hotline. Branch contacts are inside each branch."
-          },
           "branches": {
             "type": "array",
             "items": {
@@ -231,7 +227,6 @@
           "sources",
           "description",
           "type",
-          "contacts",
           "branches",
           "services",
           "coverage"
@@ -361,7 +356,8 @@
           "description": "Open days and hours. null if not known (show \"Not given\")."
         },
         "contacts": {
-          "$ref": "#/$defs/contacts"
+          "$ref": "#/$defs/contacts",
+          "description": "Contacts of this branch, including the hospital's official Facebook page. Hospitals have no institution-level contacts: all contacts are here."
         }
       },
       "required": [
