@@ -1,22 +1,23 @@
 # Milestones
 
 Where the Cancer Open Data API is in its development, and what comes next.
-Last updated: 14 November 2026. **Scope: Davao City** (see [Notes](#notes)).
+Last updated: 29 November 2026. **Scope: Davao City** (see [Notes](#notes)).
 
 | # | Milestone | What it covers | Status |
 |---|---|---|---|
 | 0 | **Capstone data** | 5 datasets (feeds, financial institutions, health institutions, medical specialists, support groups), each with a JSON Schema | ✅ Done |
 | 1 | **Public API (v1) live** | Cloudflare Worker; CI that validates, tests, deploys, smoke-tests and rolls back on failure; Swagger docs and OpenAPI | ✅ Done (10 Nov 2026) |
 | 2 | **v1 growth and fixes** | 11 more specialists, a new support group, PhilHealth Z Benefits, real SPMC services; then fixes found in the v2 review (wrong contacts removed, placeholder photos cleared, short feed summaries, official Facebook pages, YAKAP from its official page, simpler Z Benefits steps) | ✅ Live (13 Nov 2026, version `8d206e1`) |
-| 3 | **v2 design and build** | New data shape: branches, lists of sources, cancer types, separate amounts, booking type, eligibility as a list, `lastVerified`, one fixed list of contact types, "Not given" for any `null` value. No loans. PCSO (Medical Assistance Program) and DOH (MAIFIP) added | 🟡 Built and under review, not public yet. Released after milestones 4 and 5 |
-| 4 | **Contract with apps** | Apps that read the API accept every value the schema allows. The schema states the limits apps rely on, so CI catches a mismatch before deploy | 🔴 In progress |
-| 5 | **Data completeness** | Fill values that are not available yet (map points, contacts, booking info, office hours), correct source links, check photo consent | ⏳ Next |
-| 6 | **v2 release** | v2 served at `/v2/` next to v1; v2 docs and tests; known users told before it goes live | ⏳ Planned |
-| 7 | **Retire old v1 parts** | Remove the loan programs and old v1 files once apps read v2 | ⏳ Planned |
+| 3 | **v2 design and build** | New data shape: 6 datasets (Accommodation added), branches, lists of sources, cancer types, separate amounts, booking type, eligibility as a list, one fixed list of contact types, hospital `coverage` of money-help programs, "Not given" for any `null` value. `meta.lastUpdated` is the only date (`lastVerified` was dropped). No loans. PCSO (Medical Assistance Program) and DOH (MAIFIP) added; SSS, GSIS and Pag-IBIG are not in v2 | ✅ Done (live at `/v2/` as beta, 27 Nov 2026) |
+| 4 | **Contract with apps** | Apps that read the API accept every value the schema allows. The schema states the limits apps rely on, so CI catches a mismatch before deploy | 🟡 In progress: every v2 record passes the Must tier (27 Nov 2026). Next: the `null`-only schema change (breaking), merged after CancerLine agrees |
+| 5 | **Data completeness** | Fill values that are not available yet (map points, contacts, booking info, office hours), correct source links, check photo consent | 🟡 In progress: about 84% of v2 values given (`/curation.json`, 29 Nov 2026). All 7 places to stay have map points; specialist clinics have none yet. Photo consent still open |
+| 6 | **v2 release** | v2 served at `/v2/` next to v1; v2 docs and tests; known users told before it goes live | 🟡 Live as beta (27 Nov 2026), with docs (v1/v2 picker) and tests; CancerLine told. Marked stable after milestones 4 and 5 and once CancerLine reads v2 |
+| 7 | **Retire old v1 parts** | Remove the loan programs and old v1 files once apps read v2 | ⏳ Waiting for CancerLine to move to `/v2/` and an agreed v1 stop date |
+| 8 | **RAG integration** | Let AI assistants and chatbots answer questions from the v2 data (retrieval-augmented generation): answers only from the records, each with the record's `sources`, and "Not given" when a value is empty. Builds on milestones 4 and 5, since answers are only as good as the data | ⏳ Planned (scope to be defined) |
 | ∞ | **Keep it healthy** | Monthly source recheck, deploy notifications, missing-data list | Ongoing |
 
 ## Notes
 - **Scope: Davao City.** Every record has at least one office, clinic or group in Davao City, or an online clinic for Davao City patients. National programs (like PhilHealth, PCSO and DOH) are listed with their Davao City office. A doctor's other clinics outside the city may also be listed. Places in other cities are out of scope for now.
-- **v1 stays stable while v2 is built.** v1 only gets fixes that fit its current fields, so apps that read it keep working.
-- **v2 goes live at a new path** (`/v2/…`). The v1 files stay at the same links until apps have moved.
-- A `null` or empty value means the information is **not available yet**. Apps should show "Not available".
+- **v1 is frozen.** It stays online, read-only, at the same links until apps have moved to v2 and a stop date is agreed.
+- **v2 is the main version**, at a new path (`/v2/…`). Both v1 and v2 are labeled beta.
+- A `null` or empty value means the information is **not given yet**. Apps should show "Not given".
