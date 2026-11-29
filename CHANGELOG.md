@@ -6,6 +6,9 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 
 ## Unreleased
 
+### API
+- New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
+
 ### Data
 - Davao Doctors Hospital (HealthInstitution #2): its About Us page `https://ddh.com.ph/about-us/` added to `sources`. The record's description (opened in 1969 with 50 beds; Radiation Oncology Department) is from that page, not the homepage. Rechecked 2026-11-28: the other source pages are live and match the data.
 - Davao Doctors Hospital (#2) and Brokenshire Medical Center (#3): official Facebook pages added to institution `contacts` (type `Facebook`): `https://www.facebook.com/DavaoDoctorsHospital/` and `https://www.facebook.com/brokenshiremedicalcenter/`. Both links are from the footers of the hospitals' official websites (checked 2026-11-28).
