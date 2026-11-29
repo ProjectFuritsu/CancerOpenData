@@ -66,11 +66,12 @@ await test("unit: /v2/ when v2 isn't built -> JSON 404 with CORS", async () => {
 await test("unit: /v2/ lists v2 datasets with full URLs", async () => {
   const assets = async (req) => {
     assert.equal(new URL(req.url ?? req).pathname, "/v2/index.json"); // the Worker passes a URL
-    return Response.json({ docs: "/docs/?version=v2", openapi: "/v2/openapi.json", datasets: [{ name: "Feeds", data: "/v2/Feeds/FeedsData.json", schema: "/v2/Feeds/FeedsData.schema.json" }] });
+    return Response.json({ docs: "/docs/?version=v2", openapi: "/v2/openapi.json", curation: "/curation.json", datasets: [{ name: "Feeds", data: "/v2/Feeds/FeedsData.json", schema: "/v2/Feeds/FeedsData.schema.json" }] });
   };
   const body = await (await call("/v2", assets)).json();
   assert.equal(body.datasets[0].data, "https://api.test/v2/Feeds/FeedsData.json");
   assert.equal(body.openapi, "https://api.test/v2/openapi.json");
+  assert.equal(body.curation, "https://api.test/curation.json");
   assert.match(body.usage, /api\.test\/v2\//);
 });
 await test("unit: 405 has the standard error shape and Allow", async () => {
@@ -252,6 +253,22 @@ try {
     const body = await (await fetch(`${base}/`)).json();
     assert.equal(body.docs, `${base}/docs/`);
     assert.equal(body.openapi, `${base}/openapi.json`);
+    if (hasV2) assert.equal(body.curation, `${base}/curation.json`);
+  });
+
+  if (hasV2) await test("/curation.json counts every v2 dataset and has the curation notes", async () => {
+    const r = await fetch(`${base}/curation.json`, { headers: { Origin: "https://example.com" } });
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("access-control-allow-origin"), "*");
+    assert.match(r.headers.get("content-type") ?? "", /^application\/json/);
+    const body = await r.json();
+    assert.deepEqual(body.datasets.map(d => d.name), indexV2.datasets.map(d => d.name));
+    for (const k of ["process", "rules", "realities", "openProblems"]) assert.ok(Array.isArray(body[k]) && body[k].length, k);
+    for (const d of body.datasets) {
+      assert.ok(d.records > 0, `${d.name} records`);
+      assert.equal(Object.values(d.sources.byKind).reduce((a, b) => a + b, 0), d.sources.total, `${d.name} source kinds add up`);
+      for (const f of d.fields) assert.ok(f.given <= f.total, `${d.name} ${f.field}`);
+    }
   });
 
   await test("304 when ETag matches", async () => {

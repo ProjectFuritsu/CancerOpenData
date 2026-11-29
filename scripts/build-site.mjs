@@ -5,6 +5,7 @@
 //   - writes openapi.json (v1) and v2/openapi.json from the schemas, and the Swagger UI page
 //     at /docs/ with docs/versions.json for its version picker
 //   - writes index.json and v2/index.json: the dataset lists the Worker serves at "/" and "/v2/"
+//   - writes curation.json: how the data is curated (counts from data-v2/ + docs/curation.json)
 //   - writes _headers: CORS + cache headers for every static file, CSP for /docs/
 // Run from the repo root after npm install: node scripts/build-site.mjs (run validate first)
 import { readdirSync, readFileSync, mkdirSync, copyFileSync, writeFileSync, rmSync, statSync, existsSync } from "node:fs";
@@ -13,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { IMAGES_DIR, IMAGE_FILE_RE, MAX_BYTES, listImageFiles } from "./images.mjs";
 import { buildOpenApi } from "./build-openapi.mjs";
+import { buildCuration } from "./curation.mjs";
 
 const quietGit = { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
 
@@ -88,6 +90,7 @@ writeFileSync(join(OUT, "index.json"), JSON.stringify({
   version,
   docs: "/docs/",
   openapi: "/openapi.json",
+  curation: "/curation.json",
   images: IMAGES_NOTE,
   datasets: v1.list,
 }, null, 2) + "\n");
@@ -109,11 +112,15 @@ if (existsSync(DATA_V2)) {
     version,
     docs: "/docs/?version=v2",
     openapi: "/v2/openapi.json",
+    curation: "/curation.json",
     images: IMAGES_NOTE,
     datasets: v2.list,
   }, null, 2) + "\n");
   writeFileSync(join(V2_OUT, "openapi.json"), JSON.stringify(buildOpenApi(v2.list, v2.schemas, version, { apiVersion: "v2" }), null, 2) + "\n");
   docVersions.push({ id: "v2", label: "v2 (beta)", spec: "/v2/openapi.json" });
+
+  // ---- /curation.json: how the data is curated, for curators and developers ----
+  writeFileSync(join(OUT, "curation.json"), JSON.stringify(buildCuration({ version, dataUpdated: lastCommitDate(DATA_V2) }), null, 2) + "\n");
 }
 
 let images = 0;
@@ -149,4 +156,4 @@ writeFileSync(join(OUT, "_headers"), [
 ].join("\n"));
 
 const v2Text = v2 ? `, v2: ${v2.files} data files, ${v2.list.length} datasets` : "";
-console.log(`Built ${OUT}: v1: ${v1.files} data files, ${v1.list.length} datasets${v2Text}, ${images} images, openapi.json, docs/, index.json, _headers`);
+console.log(`Built ${OUT}: v1: ${v1.files} data files, ${v1.list.length} datasets${v2Text}, ${images} images, openapi.json, docs/, index.json, ${v2 ? "curation.json, " : ""}_headers`);

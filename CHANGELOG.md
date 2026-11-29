@@ -6,6 +6,9 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 
 ## Unreleased
 
+### API
+- New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
+
 ### Data
 - Davao Doctors Hospital (HealthInstitution #2) and Brokenshire Medical Center (#3): `bgImageURL` now points to photos hosted by this API, `/images/HealthInstitution/davao-doc.jpg` and `/images/HealthInstitution/brokenshire.jpg`. Photos from the hospitals' official sites (given by Fritz); photos belong to their owners. Kept as JPG for now (WebP is the standard).
 - Davao Doctors Hospital (#2): map point 7.0702828, 125.5928016 for its one branch (given by Fritz).

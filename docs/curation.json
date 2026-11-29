@@ -1,0 +1,37 @@
+{
+  "about": "How the Cancer Open Data is curated: the steps, the rules, what the web does and doesn't give, and the open problems. For curators, developers and partners who want to help solve them, not for patients. The counts in this file are made from the v2 data at build time; the notes are written by the maintainers.",
+  "process": [
+    { "step": 1, "name": "Find a source", "detail": "Look for the official page first: the institution's own website, a government circular or Citizen's Charter, or the official Facebook page. Booking sites and news are used when nothing official gives the fact." },
+    { "step": 2, "name": "Copy as written", "detail": "Copy the value the way the source writes it (fees, schedules, eligibility). No reshaping to match other reports." },
+    { "step": 3, "name": "Cite the source", "detail": "Put the link in the record's sources. A fact without a source is not added." },
+    { "step": 4, "name": "Mark what is missing", "detail": "A value the source doesn't give is null. Apps show it as \"Not given\"." },
+    { "step": 5, "name": "Review", "detail": "A person checks the new or changed values against the source before they go in." },
+    { "step": 6, "name": "Pull request", "detail": "Each change is a pull request on GitHub, with what changed and the source in the CHANGELOG." },
+    { "step": 7, "name": "Automatic checks", "detail": "CI validates every file against its JSON Schema and checks that links between datasets point to records that exist." },
+    { "step": 8, "name": "Deploy", "detail": "After merge, the data is deployed to this API." }
+  ],
+  "rules": [
+    { "id": "as-written", "status": "in use", "rule": "Values are copied as the source writes them." },
+    { "id": "null-is-not-given", "status": "in use", "rule": "null means the source doesn't give the value. It never means \"none\" or \"free\"." },
+    { "id": "source-detail-level", "status": "in use", "rule": "Data is stored at the level of detail the source gives, and no finer. For example, eligibility stays a list of groups as written (\"Indigents\", \"Senior Citizens\"), not made-up age or income limits." },
+    { "id": "every-fact-cited", "status": "in use", "rule": "Every record lists its sources." },
+    { "id": "verbal-sources", "status": "in use", "rule": "A fact told by an officer, with no link, is used only with who said it, when, and how (phone, in person)." },
+    { "id": "checked-on-date", "status": "planned", "rule": "Every source gets checkedOn, the date a curator last saw the fact on it (always known), and publishedOn, the date the source shows (null when it shows none)." },
+    { "id": "posted-notices", "status": "planned", "rule": "Facts posted only on a tarpaulin or sign (for example a Citizen's Charter) are cited with a public photo of the notice, so anyone can verify them. The photo has no faces, plate numbers or location data, and the text is copied exactly and checked by a second person." }
+  ],
+  "realities": [
+    { "id": "not-detailed", "note": "Government pages describe eligibility and benefits in general words, not exact rules or amounts.", "handling": "Stored as written. Apps tell users to confirm with the office." },
+    { "id": "no-publish-date", "note": "Many official pages show no date when they were published or last updated.", "handling": "Planned: checkedOn on every source; publishedOn only when the page shows a date." },
+    { "id": "offline-only", "note": "Some facts are not online at all. They are posted on tarpaulins or signs at the office, like the Citizen's Charter of services, requirements, steps and fees.", "handling": "Planned: a public photo of the notice as the source." },
+    { "id": "old-documents", "note": "Old documents stay online after fees or schedules change, and many don't say they are replaced.", "handling": "Newer official documents win. Fees from documents older than 2025 were set to null." },
+    { "id": "doctor-contacts", "note": "Doctors' schedules are found mostly on booking sites and hospital doctor pages. Direct clinic numbers are rarely published.", "handling": "The booking or hospital page is cited. Contacts stay null until an official number is found." },
+    { "id": "phone-only", "note": "Some facts, like steps for a program, are only given by phone or at the office.", "handling": "Used under the verbal-source rule (who, when, how)." },
+    { "id": "one-area", "note": "The data covers the Davao City area only.", "handling": "Each dataset says its coverage in meta.coverage." }
+  ],
+  "openProblems": [
+    { "id": "doctor-contacts", "problem": "Most doctors' clinics have no contact number or map point.", "ideas": ["Call clinics with a prepared call sheet and record who answered and when.", "Ask hospitals' medical staff or information offices for official clinic numbers.", "Ask doctors (through their hospitals) to confirm their own listing."] },
+    { "id": "requirements-and-steps", "problem": "Many hospital services have no requirements or steps.", "ideas": ["Photograph the Citizen's Charter posted at the hospital.", "Ask the Malasakit Center or social service desk.", "File a request on the government FOI portal for public hospitals' Citizen's Charters."] },
+    { "id": "keeping-current", "problem": "Fees, schedules and contacts change without notice.", "ideas": ["Recheck every source on a schedule (for example every 3 months).", "Show checkedOn in apps so users see how old a fact is.", "Let users and partners report a wrong value with a source."] },
+    { "id": "more-areas", "problem": "Only the Davao City area is covered.", "ideas": ["Partner with local volunteers or patient groups in other cities.", "Start with the public hospitals and government offices of one new city."] }
+  ]
+}
