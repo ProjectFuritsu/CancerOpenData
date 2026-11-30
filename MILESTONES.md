@@ -1,7 +1,7 @@
 # Milestones
 
 Where the Cancer Open Data API is in its development, and what comes next.
-Last updated: 29 November 2026. **Scope: Davao City** (see [Notes](#notes)).
+Last updated: 30 November 2026. **Scope: Davao City** (see [Notes](#notes)).
 
 | # | Milestone | What it covers | Status |
 |---|---|---|---|
@@ -13,7 +13,8 @@ Last updated: 29 November 2026. **Scope: Davao City** (see [Notes](#notes)).
 | 5 | **Data completeness** | Fill values that are not available yet (map points, contacts, booking info, office hours), correct source links, check photo consent | 🟡 In progress: about 84% of v2 values given (`/curation.json`, 29 Nov 2026). All 7 places to stay have map points; specialist clinics have none yet. Photo consent still open |
 | 6 | **v2 release** | v2 served at `/v2/` next to v1; v2 docs and tests; known users told before it goes live | 🟡 Live as beta (27 Nov 2026), with docs (v1/v2 picker) and tests; CancerLine told. Marked stable after milestones 4 and 5 and once CancerLine reads v2 |
 | 7 | **Deprecate v1** | Mark v1 as deprecated in the docs and in `GET /`, announce a v1 stop date agreed with CancerLine, then remove the v1 files (and the loan programs) after that date | ⏳ Next: needs CancerLine on `/v2/` and the agreed stop date |
-| 8 | **RAG integration** | Let AI assistants and chatbots answer questions from the v2 data (retrieval-augmented generation): answers only from the records, each with the record's `sources`, and "Not given" when a value is empty. Starts after v1 is deprecated, so it reads v2 only; builds on milestones 4 and 5, since answers are only as good as the data | ⏳ Planned (scope to be defined) |
+| 8 | **Events (v2.1 beta)** | Additional data only: existing v2 data does not change. Cancer care events with their description, organizer, venue, dates, how to register (a link, or where to register if there is none) and poster. Saved in a database: anyone can read them (GET), and only the team can add them (POST) | ⏳ Planned, not started. Next: agree on the routes and fields with CancerLine. Comes before RAG integration (milestone 9). Not tied to milestone 7, so it can start before it |
+| 9 | **RAG integration** | Let AI assistants and chatbots answer questions from the v2 data (retrieval-augmented generation): answers only from the records, each with the record's `sources`, and "Not given" when a value is empty. Starts after v1 is deprecated, so it reads v2 only; builds on milestones 4 and 5, since answers are only as good as the data | ⏳ Planned (scope to be defined) |
 | ∞ | **Keep it healthy** | Monthly source recheck, deploy notifications, missing-data list | Ongoing |
 
 ## Notes
