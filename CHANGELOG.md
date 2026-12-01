@@ -6,6 +6,9 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 
 ## Unreleased
 
+### Docs
+- New [DATA-POLICY.md](DATA-POLICY.md): how we keep data accurate, how long we keep it, how removals work, and a check log. v2 records are checked at least every 6 months (MILESTONES.md said monthly). README.md now says that not all data is word for word, and SECURITY.md lists v2 as live.
+
 ### Schema (breaking, v2 HealthInstitution)
 - Hospitals no longer have institution-level `contacts`: the field is removed from the HealthInstitution schema and data. All contacts are in `branches[].contacts`. The Facebook pages of Davao Doctors Hospital (#2) and Brokenshire Medical Center (#3) moved there (same values); SPMC had none left. Apps that read `healthInsti[].contacts` must read `branches[].contacts` instead. FinancialInstitution and Accommodation keep their institution `contacts`.
 
