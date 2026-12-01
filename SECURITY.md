@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---|---|
-| v1: the live API (`main` branch) | Yes |
-| v2: in development, not public | Not yet |
+| v1 (beta): live and frozen | Yes |
+| v2 (beta): live at `/v2/`, the main version | Yes |
 
 ## Report a vulnerability
 
@@ -33,7 +33,7 @@ We aim to reply within 7 days. Fixes go through a pull request, and we credit yo
 
 ## Personal data
 
-If you find personal data that should not be public (for example a personal mobile number or a home address), report it **privately** with the form above, so it isn't repeated in a public issue. We remove it in the next deploy.
+If you find personal data that should not be public (for example a personal mobile number or a home address), report it **privately** with the form above, so it isn't repeated in a public issue. We remove it in the next deploy. See the [data policy](DATA-POLICY.md) for how removals work and what we can't remove.
 
 ## Wrong or old data
 

@@ -38,7 +38,7 @@ Also: [`/`](https://cancer-open-data.capillanesjohnfritz.workers.dev/) lists eve
 > [!NOTE]
 > **Scope: Davao City.** Every record has at least one office, clinic or group in Davao City, or an online clinic for Davao City patients. National programs (like PhilHealth) are listed with their Davao City office. A doctor's other clinics outside the city (for example in Tagum or Panabo) may also be listed.
 >
-> This data helps people find care and help. It is not medical advice. Values are copied as written from their sources; check with the institution before you go.
+> This data helps people find care and help. It is not medical advice. Names, times, dates and amounts are copied from their sources, but some data is summarized, organized or shown as an estimate (see the [data policy](DATA-POLICY.md)). Check with the institution before you go.
 
 ## 🚀 Quick start
 
@@ -96,6 +96,7 @@ const bookingMode = c =>
 | [MILESTONES.md](MILESTONES.md) | Where the project is going: v1 is live, v2 is being built |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version (`GET /` shows the live one in `version`) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to help: issue forms, data rules, and how to make a pull request |
+| [DATA-POLICY.md](DATA-POLICY.md) | How we keep data accurate, how long we keep it, and how removals work |
 | [SECURITY.md](SECURITY.md) | How to report a security problem privately |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How we treat each other (Contributor Covenant 2.1) |
 

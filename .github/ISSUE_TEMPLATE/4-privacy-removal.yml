@@ -8,6 +8,7 @@ body:
       value: |
         We respect the Data Privacy Act of 2012 (RA 10173). A listed doctor or organization can ask us to remove or correct their information, or to remove a photo at any time.
         **This page is public.** Do not write your phone number, home address or other private details here. Tell us only which record and what to change; we will reply in this issue.
+        The [data policy](https://github.com/ProjectFuritsu/CancerOpenData/blob/main/DATA-POLICY.md) explains how removals work and what we can't remove.
   - type: input
     id: record
     attributes:

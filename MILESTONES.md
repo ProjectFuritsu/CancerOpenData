@@ -1,7 +1,7 @@
 # Milestones
 
 Where the Cancer Open Data API is in its development, and what comes next.
-Last updated: 30 November 2026. **Scope: Davao City** (see [Notes](#notes)).
+Last updated: 1 December 2026. **Scope: Davao City** (see [Notes](#notes)).
 
 | # | Milestone | What it covers | Status |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Last updated: 30 November 2026. **Scope: Davao City** (see [Notes](#notes)).
 | 7 | **Deprecate v1** | Mark v1 as deprecated in the docs and in `GET /`, announce a v1 stop date agreed with CancerLine, then remove the v1 files (and the loan programs) after that date | ⏳ Next: needs CancerLine on `/v2/` and the agreed stop date |
 | 8 | **v2.1 beta: Events, Restaurants and Support Stores** | Additional data only: existing v2 data does not change. **Events:** cancer care events with their description, organizer, venue, dates, how to register (a link, or where to register if there is none) and poster. Saved in a database: anyone can read them (GET), and only the team can add them (POST). **Restaurants:** a JSON file of Davao City restaurants that care for cancer patients, with their menus (no prices) and public sources. **Support Stores:** a JSON file of Davao City stores that care for cancer patients and have support items (for example wigs, head covers or mobility aids), with public sources. No medicines, supplements, herbal products or prices. The restaurant and store lists are not medical advice or recommendations | ⏳ Planned, not started. Next: agree on the routes and fields with CancerLine, and check that enough restaurants and stores have public sources. Each part is released only when it is ready. Comes before RAG integration (milestone 9). Not tied to milestone 7, so it can start before it |
 | 9 | **RAG integration** | Let AI assistants and chatbots answer questions from the v2 data (retrieval-augmented generation): answers only from the records, each with the record's `sources`, and "Not given" when a value is empty. Starts after v1 is deprecated, so it reads v2 only; builds on milestones 4 and 5, since answers are only as good as the data | ⏳ Planned (scope to be defined) |
-| ∞ | **Keep it healthy** | Monthly source recheck, deploy notifications, missing-data list | Ongoing |
+| ∞ | **Keep it healthy** | v2 record checks at least every 6 months (see the [data policy](DATA-POLICY.md)), deploy notifications, missing-data list | Ongoing |
 
 ## Notes
 - **Scope: Davao City.** Every record has at least one office, clinic or group in Davao City, or an online clinic for Davao City patients. National programs (like PhilHealth, PCSO and DOH) are listed with their Davao City office. A doctor's other clinics outside the city may also be listed. Places in other cities are out of scope for now.
