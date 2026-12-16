@@ -16,6 +16,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- PCSO (FinancialInstitution #5), MAP (505001): new benefit `Orthopedic (bone) Implant / Medical Devices` (amount not given) and its 2 requirements (medical abstract and doctor's request; 3 supplier quotations and schedule of operation), from PCSO's MAP page (https://www.pcso.gov.ph/ProgramsAndServices/CAD/MedicalAccessProgram.aspx, read 2026-12-16), already in the program's `sources`.
 - DOH (FinancialInstitution #6), from a recheck of its 7 doh.gov.ph links on 2026-12-16 (all live; the other facts still match):
   - Institution `contacts` (was empty): the Malasakit Program Office landline `(02) 8651 – 7800 Local: 1810 • 1811 • 2711` and email `malasakitprogramoffice@doh.gov.ph`, as written on DOH's "Process of Availing of Medical Assistance" page, which is added to the record's `sources`.
   - CSPMAP (606003) `cancerTypes` (was `null`): the 8 types as written in DOH's Lung Cancer Awareness Month press release.
