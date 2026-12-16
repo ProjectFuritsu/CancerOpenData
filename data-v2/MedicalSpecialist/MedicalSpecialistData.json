@@ -4,7 +4,7 @@
     "title": "Medical specialists",
     "description": "Cancer doctors in Davao City, with their clinics, schedules and booking.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-12-16",
     "recordCount": 29,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -30,8 +30,8 @@
           "clinicID": 1,
           "clinicName": "Metro Davao Medical and Research Center",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -159,8 +159,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctor's Hospital",
           "location": "118 E, Quirino Avenue, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -224,8 +224,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Integrated Health Ministries, Inc.",
           "location": "Madapo Hill, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -260,8 +260,8 @@
           "clinicID": 2,
           "clinicName": "Metro Davao Medical and Research Center",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -330,8 +330,8 @@
           "clinicID": 1,
           "clinicName": "Metro Davao Medical and Research Center",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -390,8 +390,8 @@
           "clinicID": 1,
           "clinicName": "BROKENSHIRE MEDICAL CENTER",
           "location": "Madapo Hill, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -416,8 +416,8 @@
           "clinicID": 2,
           "clinicName": "Metro Davao Medical and Research Center",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -605,8 +605,8 @@
           "clinicID": 1,
           "clinicName": "Orthopedic Center",
           "location": "118 E, Quirino Avenue, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -644,8 +644,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Integrated Health Ministries, Inc.",
           "location": "Madapo Hill, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -807,8 +807,8 @@
           "clinicID": 4,
           "clinicName": "Metro Davao Medical and Research Center",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -935,8 +935,8 @@
           "clinicID": 3,
           "clinicName": "Latayan Urology Clinic MDMRC",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -1028,8 +1028,8 @@
           "clinicID": 3,
           "clinicName": "San Pedro Hospital of Davao City",
           "location": "G. Guzman, Guerrero St., Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0823838,
+          "longitude": 125.6168588,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -1108,8 +1108,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 7 09)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1153,8 +1153,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 1010, RM. 7 09)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1208,8 +1208,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 8 09)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1263,8 +1263,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (Room 805)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1318,8 +1318,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (Room 903)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1360,8 +1360,8 @@
           "clinicID": 2,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": null,
           "contacts": [
             {
@@ -1415,8 +1415,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 215)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1470,8 +1470,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 407)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1525,8 +1525,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (Room 601)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": null,
           "contacts": [
             {
@@ -1580,8 +1580,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": null,
           "contacts": [
             {
@@ -1614,8 +1614,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": null,
           "contacts": [
             {
@@ -1643,8 +1643,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": null,
           "contacts": [
             {
@@ -1718,8 +1718,8 @@
           "clinicID": 2,
           "clinicName": "Brokenshire Integrated Health Ministries, Inc.",
           "location": "Madapo Hill, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0836433,
+          "longitude": 125.6006496,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -1752,8 +1752,8 @@
           "clinicID": 1,
           "clinicName": "San Pedro Hospital of Davao City",
           "location": "G. Guzman, Guerrero St., Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0823838,
+          "longitude": 125.6168588,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -1827,8 +1827,8 @@
           "clinicID": 1,
           "clinicName": "Liver, Pancreas And Biliary Tree Clinic",
           "location": "118 E, Quirino Avenue, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0702828,
+          "longitude": 125.5928016,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -2009,8 +2009,8 @@
           "clinicID": 1,
           "clinicName": "Metro Davao Medical and Research Center",
           "location": "Bajada, Davao City",
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.089113,
+          "longitude": 125.6121742,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
