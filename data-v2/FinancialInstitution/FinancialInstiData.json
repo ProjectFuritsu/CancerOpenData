@@ -111,8 +111,8 @@
           "branchName": "One-Stop Service Center Office (OSSCO) Gaisano Mall Davao",
           "location": "Fifth Floor, OSSCO, Gaisano Mall of Davao, Bajada, J.P. Laurel Ave., Davao City, Davao del Sur",
           "landmark": null,
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0778869,
+          "longitude": 125.6044633,
           "schedule": [],
           "contacts": [
             {
@@ -402,8 +402,8 @@
           "branchName": "Davao City Branch",
           "location": "Maharlika Center, J.P Cabagui Avenue, Davao City",
           "landmark": null,
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.0930443,
+          "longitude": 125.6218356,
           "schedule": null,
           "contacts": [
             {
@@ -423,8 +423,8 @@
           "branchName": "Malasakit Center",
           "location": "Malasakit Center, Bajada, Davao City (beside SPMC Hospital)",
           "landmark": null,
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.097353,
+          "longitude": 125.6189843,
           "schedule": null,
           "contacts": [
             {
@@ -572,8 +572,8 @@
           "branchName": "Malasakit Center",
           "location": "Malasakit Center, Bajada, Davao City (beside SPMC Hospital)",
           "landmark": null,
-          "latitude": null,
-          "longitude": null,
+          "latitude": 7.097353,
+          "longitude": 125.6189843,
           "schedule": null,
           "contacts": [
             {
