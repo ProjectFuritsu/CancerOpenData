@@ -477,6 +477,11 @@
               "benefitID": 4,
               "benefitName": "Laboratory, diagnostic and imaging procedures (such as CT-Scan, MRI, PET Scan and biopsy)",
               "amount": null
+            },
+            {
+              "benefitID": 5,
+              "benefitName": "Orthopedic (bone) Implant / Medical Devices",
+              "amount": null
             }
           ],
           "requirements": [
@@ -499,6 +504,14 @@
             {
               "requirementID": 5,
               "requirementDescription": "For cancer treatment: one quotation from the hospital willing to accept the GL, or official quotations from three different suppliers if the medicine is not available in the hospital"
+            },
+            {
+              "requirementID": 6,
+              "requirementDescription": "For orthopedic (bone) implant / medical devices: updated clinical or medical abstract, medical certificate or discharge summary (issued within the past 3 months), and the doctor's request, each with the full name, signature and license number of the attending physician"
+            },
+            {
+              "requirementID": 7,
+              "requirementDescription": "For orthopedic (bone) implant / medical devices: official quotations from three different suppliers, and the schedule of operation certified by the attending physician"
             }
           ],
           "procedure": [
