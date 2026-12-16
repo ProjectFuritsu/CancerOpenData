@@ -16,6 +16,10 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- DOH (FinancialInstitution #6), from a recheck of its 7 doh.gov.ph links on 2026-12-16 (all live; the other facts still match):
+  - Institution `contacts` (was empty): the Malasakit Program Office landline `(02) 8651 – 7800 Local: 1810 • 1811 • 2711` and email `malasakitprogramoffice@doh.gov.ph`, as written on DOH's "Process of Availing of Medical Assistance" page, which is added to the record's `sources`.
+  - CSPMAP (606003) `cancerTypes` (was `null`): the 8 types as written in DOH's Lung Cancer Awareness Month press release.
+  - CAF (606002) and CSPMAP (606003) `sources`: the two DOH press-release links now redirect, so they point to the final URLs (`https://doh.gov.ph/doh-implements-cancer-assistance-fund-to-support-cancer-patients-and-survivors/` and `https://doh.gov.ph/doh-leads-national-lung-cancer-awareness-month-free-medicines-available-nationwide/`).
 - Davao Doctors Hospital (HealthInstitution #2) and Brokenshire Medical Center (#3): `bgImageURL` now points to photos hosted by this API, `/images/HealthInstitution/davao-doc.jpg` and `/images/HealthInstitution/brokenshire.jpg`. Photos from the hospitals' official sites (given by Fritz); photos belong to their owners. Kept as JPG for now (WebP is the standard).
 - Davao Doctors Hospital (#2): map point 7.0702828, 125.5928016 for its one branch (given by Fritz).
 - SPMC (#1), Davao Doctors Hospital (#2) and Brokenshire Medical Center (#3): the one branch of each is named `Main` (`branchName`, given by Fritz; was not given).
