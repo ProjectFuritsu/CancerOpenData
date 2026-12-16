@@ -4,7 +4,7 @@
     "title": "Financial help",
     "description": "Programs that help cancer patients pay for care: where to go, who can apply, benefits, requirements and steps.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-12-16",
     "recordCount": 3,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -536,11 +536,23 @@
       "bgImageURL": "/images/FinancialInstitution/doh.webp",
       "sources": [
         "https://doh.gov.ph/",
-        "https://doh.gov.ph/mpo/mc-directory/"
+        "https://doh.gov.ph/mpo/mc-directory/",
+        "https://doh.gov.ph/mpo/process-of-availing-of-medical-assistance/"
       ],
       "description": "National government department for health. Its MAIFIP program helps pay the medical bills of patients who cannot afford them, and its Cancer Assistance Fund (CAF) and CSPMAP help cancer patients with treatment and free medicines.",
       "type": "Public Institution",
-      "contacts": [],
+      "contacts": [
+        {
+          "contactID": 1,
+          "type": "Landline",
+          "contactDetails": "(02) 8651 – 7800 Local: 1810 • 1811 • 2711"
+        },
+        {
+          "contactID": 2,
+          "type": "Email",
+          "contactDetails": "malasakitprogramoffice@doh.gov.ph"
+        }
+      ],
       "branches": [
         {
           "branchID": 1,
@@ -668,7 +680,7 @@
           "applicationURL": null,
           "sources": [
             "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2023/Joint-Memorandum-Circular/JOINT-MEMORANDUM-CIRCULAR-NO.-2023-001-DATED-SEPTEMBER-18-2023.pdf",
-            "https://doh.gov.ph/press-release/DOH-IMPLEMENTS-CANCER-ASSISTANCE-FUND-TO-SUPPORT-CANCER-PATIENTS-AND-SURVIVORS/",
+            "https://doh.gov.ph/doh-implements-cancer-assistance-fund-to-support-cancer-patients-and-survivors/",
             "https://drive.google.com/file/d/12qWZNvJ9XFXUns86mqCTYgk1KgaqlOFs/view"
           ],
           "benefits": [
@@ -704,11 +716,20 @@
           "programName": "Cancer and Supportive-Palliative Medicines Access Program (CSPMAP)",
           "eligibility": [],
           "programDescription": "DOH program that gives free medicines not yet covered by PhilHealth, to lower or remove out-of-pocket costs. It is part of the National Integrated Cancer Control Program. Its DOH hospital access sites are also CAF access sites. In 2024, 35 access sites offered 61 medicines for the most common cancers.",
-          "cancerTypes": null,
+          "cancerTypes": [
+            "Breast Cancer",
+            "Childhood Cancers",
+            "Gynecologic Cancers",
+            "Liver Cancer, Colorectal Cancer and other digestive tract cancers",
+            "Adult Blood Cancers (leukemia, lymphoma and myeloma)",
+            "Head-Neck-Thyroid Cancers",
+            "Lung Cancer",
+            "Prostate and Urinary Bladder Cancer"
+          ],
           "applicationURL": null,
           "sources": [
             "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2023/Joint-Memorandum-Circular/JOINT-MEMORANDUM-CIRCULAR-NO.-2023-001-DATED-SEPTEMBER-18-2023.pdf",
-            "https://doh.gov.ph/press-release/DOH-LEADS-NATIONAL-LUNG-CANCER-AWARENESS-MONTH-FREE-MEDICINES-AVAILABLE-NATIONWIDE/",
+            "https://doh.gov.ph/doh-leads-national-lung-cancer-awareness-month-free-medicines-available-nationwide/",
             "https://doh.gov.ph/doh-who-launch-2024-2028-national-integrated-cancer-control-program-niccp-strategic-framework/"
           ],
           "benefits": [
