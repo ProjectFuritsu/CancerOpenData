@@ -16,6 +16,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- Rogen Inn (Accommodation #10): map point corrected from 7.0732165, 125.6023387 to 7.073249655207269, 125.60496331828949 (about 290 m east; pin given by Fritz, 2026-12-25).
 - Apo View Hotel (Accommodation #13): map point corrected again, from 7.0694444, 125.6040085 to 7.0696202, 125.6069495 (about 330 m east; pin given by Fritz, 2026-12-25). Replaces the point set earlier the same day.
 - Apo View Hotel (Accommodation #13): map point changed from 7.0694497, 125.6052029 to 7.0694444, 125.6040085 (about 130 m west; Google Maps pin given by Fritz, 2026-12-25).
 - Davao Doctors Hospital, 118 E. Quirino Avenue: map point corrected from 7.0702828, 125.5928016 to 7.0703675, 125.6046491 (about 1.3 km east; Google Maps pin given by Fritz, 2026-12-25). Changed on the hospital's branch (HealthInstitution #2) and on 11 clinics in the same building (specialists 3, 9, 14–21 and 27).
