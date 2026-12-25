@@ -4,7 +4,7 @@
     "title": "Medical specialists",
     "description": "Cancer doctors in Davao City, with their clinics, schedules and booking.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-25",
     "recordCount": 29,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -159,8 +159,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctor's Hospital",
           "location": "118 E, Quirino Avenue, Davao City",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -605,8 +605,8 @@
           "clinicID": 1,
           "clinicName": "Orthopedic Center",
           "location": "118 E, Quirino Avenue, Davao City",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -1108,8 +1108,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 7 09)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1153,8 +1153,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 1010, RM. 7 09)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1208,8 +1208,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 8 09)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1263,8 +1263,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (Room 805)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1318,8 +1318,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (Room 903)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1415,8 +1415,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 215)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1470,8 +1470,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (RM. 407)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1525,8 +1525,8 @@
           "clinicID": 1,
           "clinicName": "Davao Doctors Hospital (Room 601)",
           "location": "118 E. Quirino Avenue Davao City, Philippines",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": null,
           "contacts": [
             {
@@ -1827,8 +1827,8 @@
           "clinicID": 1,
           "clinicName": "Liver, Pancreas And Biliary Tree Clinic",
           "location": "118 E, Quirino Avenue, Davao City",
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [

@@ -4,7 +4,7 @@
     "title": "Hospitals",
     "description": "Hospitals with cancer services in Davao City: services, schedules, fees and the programs they accept.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-25",
     "recordCount": 3,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -671,8 +671,8 @@
           "branchName": "Main",
           "location": "118 E. Quirino Avenue, Davao City Philippines 8000",
           "landmark": null,
-          "latitude": 7.0702828,
-          "longitude": 125.5928016,
+          "latitude": 7.0703675,
+          "longitude": 125.6046491,
           "schedule": [],
           "contacts": [
             {
