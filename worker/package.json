@@ -5,10 +5,14 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node test/worker.test.mjs"
+    "test": "node test/worker.test.mjs && node test/reports.test.mjs",
+    "check-config": "node check-config.mjs"
   },
   "devDependencies": {
     "@seriousme/openapi-schema-validator": "^2.11.0",
     "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
   }
 }

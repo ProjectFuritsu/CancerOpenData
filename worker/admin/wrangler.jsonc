@@ -1,0 +1,27 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Private Worker to read, update and delete reports. Setup: MAINTAINING.md > Reports.
+  "name": "cancer-reports-admin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Cloudflare Access settings. Neither is a secret, but both must be right: the Worker
+  // refuses every request when they are empty or don't match the login token.
+  // The allowed emails are set in Cloudflare, never here (this repo is public).
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://kanserproject.cloudflareaccess.com", // https://<team>.cloudflareaccess.com
+    "ACCESS_AUD": "7ac77b4c1652e6274dd480d738c3465ed5fa62efe9637f5065db202311cceee9" // the Access application's "Application Audience (AUD) Tag"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cancer-reports",
+      "database_id": "e3fc1e79-7042-4774-9276-2771d5cd89dc",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  // Every day at 18:00 UTC (02:00 in the Philippines): delete reports that are past their keep time.
+  "triggers": { "crons": ["0 18 * * *"] },
+  "observability": { "enabled": true }
+}

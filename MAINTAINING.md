@@ -9,6 +9,7 @@ How the API is served, how a change goes live, and how to change the data. For u
 - [Versioning and rollback](#versioning-and-rollback)
 - [Changing the data](#changing-the-data)
 - [Deploy setup](#deploy-setup)
+- [Reports](#reports)
 - [Deploy emails](#deploy-emails)
 - [Working on the Worker](#working-on-the-worker)
 - [Files](#files)
@@ -20,7 +21,7 @@ The data files are **Workers Static Assets**: Cloudflare's edge serves them dire
 - Files come from the Cloudflare location nearest each user.
 - Headers (CORS, `Cache-Control: public, max-age=300`, `nosniff`) come from `worker/dist/_headers`. ETag and `304` work automatically.
 
-The small Worker script (`worker/src/index.js`) runs only for `/` (the dataset list) and for paths with no file (`404`).
+The small Worker script (`worker/src/index.js`) runs only for `/` and `/v2/` (the dataset lists), `/v2/reports` ([Reports](#reports)) and paths with no file (`404`).
 
 ## The docs
 
@@ -110,6 +111,29 @@ npm run validate
 
 If a setting is missing, the deploy job stops at once and names it. GitHub never passes secrets to pull requests from forks, and deploy runs only on `main`.
 
+## Reports
+
+Users send reports about wrong data to `POST /v2/reports`. Two Workers share one D1 database, `cancer-reports`:
+
+| Worker | Can do | Who |
+|---|---|---|
+| `cancer-open-data` (`worker/src/reports.js`) | Save a new report | Anyone |
+| `cancer-reports-admin` (`worker/admin/`) | List, read, change the status, delete; the daily delete of old reports | Only people allowed in Cloudflare Access |
+
+The admin Worker checks the Access login token itself too, so it answers `401` if Access is off or set up wrong.
+
+**Using it:** open the admin Worker's URL and log in. Its page lists the reports, newest first. Apps and scripts can use the same routes with a login: `GET /v2/reports?status=new&limit=50&before=<reportID>`, `GET`, `PATCH` (`{ "status": "checking" }`) and `DELETE /v2/reports/<reportID>`. Statuses: `new`, `checking`, `fixed`, `rejected`. A report is only a lead: check a source, then change the data as in [Changing the data](#changing-the-data).
+
+**Setup, once** (steps 1, 3 and 4 were done on 2026-12-25). CI stays red when the settings from steps 1 and 4 are missing:
+
+1. Create the database: `cd worker`, then `npx wrangler d1 create cancer-reports`. Put its `database_id` in `worker/wrangler.jsonc` and `worker/admin/wrangler.jsonc`.
+2. Give the `CLOUDFLARE_API_TOKEN` token one more permission: Account → **D1** → **Edit**.
+3. Deploy the admin Worker by hand this one time: `npx wrangler deploy --config admin/wrangler.jsonc`. It refuses every request until step 4 is live.
+4. In the Cloudflare dashboard, open the `cancer-reports-admin` Worker → **Security** → **Enable access**. Choose scope **All traffic** and the policy **Cloudflare account** (only members of the account can log in). Never use **Email domain** with a public domain like `gmail.com`: it lets everyone in. Then open the admin URL without a login: the address of the login page has the team domain (`https://<team>.cloudflareaccess.com`) and, after `kid=`, the audience (AUD) tag. Put them in `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `worker/admin/wrangler.jsonc`. Deploy the admin Worker again as in step 3.
+5. Add the GitHub variable `ADMIN_URL` (the admin Worker's URL), so each deploy checks that reports are closed without a login.
+
+**Changing the table:** add a new file in `worker/migrations/`; never edit an old one. CI applies it before the deploy. A rollback doesn't undo it, so the old code must still work with the new table.
+
 ## Deploy emails
 
 After each successful deploy to `main`, `.github/workflows/notify-deploy.yml` emails the people who build on the API: the new version, the commits since the last deploy, which data files changed, and links to the changelog and the compare view. The rollback drill and pull requests send nothing.
@@ -134,7 +158,7 @@ After each successful deploy to `main`, `.github/workflows/notify-deploy.yml` em
 node scripts/build-site.mjs   # from the repo root: data/ -> worker/dist/
 cd worker
 npm install
-npm test                      # the Worker tests, with Wrangler's local runner (real asset routing)
+npm test                      # the Worker and report tests, with Wrangler's local runner (real asset routing)
 npx wrangler login            # once per PC, only for a manual deploy
 npx wrangler deploy           # manual deploy (CI does this on every push to main)
 ```
@@ -151,7 +175,8 @@ npx wrangler deploy           # manual deploy (CI does this on every push to mai
 | `scripts/smoke-test.sh` | Checks the public URL after each deploy |
 | `docs/` | The `/docs/` page (Swagger UI setup) |
 | `images/` | Images served at `/images/...` (rules in `images/README.md`) |
-| `worker/` | Worker config, the small script for `/`, and its tests |
+| `worker/` | Worker config, the small script for `/` and `/v2/reports`, and the tests |
+| `worker/admin/` · `worker/migrations/` | The private Worker for reading reports · the reports table (see [Reports](#reports)) |
 | `.github/workflows/deploy-data.yml` | The pipeline |
 | `.github/workflows/notify-deploy.yml` | Emails an update after each successful deploy (see [Deploy emails](#deploy-emails)) |
 | `.github/ISSUE_TEMPLATE/` | Issue forms: wrong data, new resource, API problem, privacy or removal request |

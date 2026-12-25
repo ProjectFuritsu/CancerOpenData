@@ -32,7 +32,7 @@ Financial help, hospitals, specialists, support groups and news, as JSON with a 
 | 🩺 | **Medical specialists** and their clinics | [`/MedicalSpecialist/MedicalSpecialistData.json`](https://cancer-open-data.capillanesjohnfritz.workers.dev/MedicalSpecialist/MedicalSpecialistData.json) | `Medical_Specialist` |
 | 🤝 | **Support groups** and how to reach them | [`/SupportGroups/SupportGroupsData.json`](https://cancer-open-data.capillanesjohnfritz.workers.dev/SupportGroups/SupportGroupsData.json) | `Support_Group` |
 
-**Base URL:** `https://cancer-open-data.capillanesjohnfritz.workers.dev` · read-only, no keys, open to any website.
+**Base URL:** `https://cancer-open-data.capillanesjohnfritz.workers.dev` · no keys, open to any website. Read the data, or [report wrong data](API-GUIDE.md#reporting-wrong-data).
 Also: [`/`](https://cancer-open-data.capillanesjohnfritz.workers.dev/) lists every dataset, each file has a schema next to it (`…Data.schema.json`), [`/docs/`](https://cancer-open-data.capillanesjohnfritz.workers.dev/docs/) is Swagger UI and [`/openapi.json`](https://cancer-open-data.capillanesjohnfritz.workers.dev/openapi.json) is the OpenAPI 3.1 spec.
 
 > [!NOTE]

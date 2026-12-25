@@ -64,6 +64,9 @@ jobs:
         working-directory: worker
       - run: npm test
         working-directory: worker
+      - name: Check the reports settings (MAINTAINING.md > Reports)
+        run: npm run check-config
+        working-directory: worker
 
   deploy:
     needs: [validate, test-worker]
@@ -101,6 +104,7 @@ jobs:
         working-directory: worker
         run: |
           npm ci
+          npx wrangler d1 migrations apply cancer-reports --remote
           npx wrangler deploy --message "commit ${GITHUB_SHA::7}"
       - name: Smoke test the public URL
         env:
@@ -132,3 +136,35 @@ jobs:
             echo "Live now: $live"
             echo "**Rolled back.** Smoke test failed for \`${GITHUB_SHA::7}\`; live now: $live" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  # The private Worker for reading reports. Its own job, so a problem here never rolls back
+  # the public API.
+  deploy-admin:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - name: Deploy the admin Worker
+        working-directory: worker
+        run: |
+          npm ci
+          npx wrangler deploy --config admin/wrangler.jsonc --message "commit ${GITHUB_SHA::7}"
+      - name: Check that reports are closed without a login
+        env:
+          ADMIN_URL: ${{ vars.ADMIN_URL }}
+        run: |
+          if [[ -z "$ADMIN_URL" ]]; then
+            echo "::warning title=Admin check skipped::Set the repo variable ADMIN_URL to test that reports are private."
+            exit 0
+          fi
+          code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "${ADMIN_URL%/}/v2/reports" || true)
+          echo "Without a login: $code"
+          [[ "$code" == 302 || "$code" == 401 || "$code" == 403 ]] || { echo "::error title=Admin check failed::Expected 302, 401 or 403, got $code."; exit 1; }

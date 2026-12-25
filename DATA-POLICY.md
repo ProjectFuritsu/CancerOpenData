@@ -18,9 +18,16 @@ Starts when this policy is merged. Contact: the project maintainer (@ProjectFuri
 - **v2 records:** we keep them while they are useful and we can verify them. We check them at least every 6 months; the first check is due within 6 months of this policy starting. If a check fails and we still can't confirm the record after 30 days, we remove it from v2. If only one value can't be confirmed, we remove or correct that value.
 - **v1 records:** v1 is frozen and is not rechecked, so it may be out of date. It stays until its stop date. Privacy removals also apply to v1. If we remove a person's record from v2, we also remove it from v1.
 - **Doctor photos:** used only with written consent, while the consent and record are valid. Consent forms are private and never stored in this repository. We keep them only as long as needed or as the law requires.
+- **Reports from users** (`POST /v2/reports`): a daily job deletes a closed report 90 days after it was closed, and a report nobody closed 1 year after it was sent. Deleted reports can stay in Cloudflare's database backups for up to 30 more days.
 - **Logs:** Cloudflare may process technical request data. How long logs are kept depends on our Cloudflare settings.
 - **Deploy emails:** kept only as long as needed to run the project.
 - **New types of data:** we set their retention rules before release.
+
+## Reports from users
+- We store the record that was reported, the text, the status and the dates. We don't ask for a name or contact details, and we don't save the IP address in the database. Cloudflare uses the IP address to limit spam.
+- Reports are private. Only people the maintainer allows can read them, after a login.
+- Reports must not include patient names, contact details or health information. If one does, we delete it as soon as we see it.
+- A report never changes the data by itself. We check a source first.
 
 ## Privacy and removal requests
 - Use the [privacy request form](https://github.com/ProjectFuritsu/CancerOpenData/issues/new/choose). It is public, so don't include private details.

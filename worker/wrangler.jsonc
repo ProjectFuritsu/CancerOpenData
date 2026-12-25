@@ -14,5 +14,19 @@
     "run_worker_first": ["/"],
     "not_found_handling": "none"
   },
+  // Reports from users (POST /v2/reports). Setup: MAINTAINING.md > Reports.
+  // The same database_id goes in admin/wrangler.jsonc. It is an id, not a secret.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cancer-reports",
+      "database_id": "e3fc1e79-7042-4774-9276-2771d5cd89dc",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 5 reports per minute per IP address, counted by Cloudflare. The IP is not saved in the database.
+  "ratelimits": [
+    { "name": "REPORT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "observability": { "enabled": true }
 }

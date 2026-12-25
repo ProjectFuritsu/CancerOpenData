@@ -13,6 +13,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - Hospitals no longer have institution-level `contacts`: the field is removed from the HealthInstitution schema and data. All contacts are in `branches[].contacts`. The Facebook pages of Davao Doctors Hospital (#2) and Brokenshire Medical Center (#3) moved there (same values); SPMC had none left. Apps that read `healthInsti[].contacts` must read `branches[].contacts` instead. FinancialInstitution and Accommodation keep their institution `contacts`.
 
 ### API
+- New `POST /v2/reports`: apps can send a user's report about wrong or old data (`reportItem`, `reportDetails`) and get a `reportID`. No account needed, about 5 per minute per IP address. Reports are private: a separate admin Worker behind a login reads, updates and deletes them, and a daily job deletes old ones. See [API-GUIDE.md](API-GUIDE.md#reporting-wrong-data) and [DATA-POLICY.md](DATA-POLICY.md). The data files and their links don't change.
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data

@@ -187,6 +187,45 @@ export function buildOpenApi(datasets, schemas, version, { apiVersion = "v1" } =
     },
   };
 
+  if (apiVersion === "v2") {
+    components.schemas.NewReport = {
+      type: "object",
+      additionalProperties: false,
+      required: ["reportItem", "reportDetails"],
+      properties: {
+        reportItem: {
+          type: "object",
+          description: "The record that is wrong or old.",
+          additionalProperties: false,
+          required: ["dataset", "id"],
+          properties: {
+            dataset: { type: "string", enum: datasets.map((d) => d.name) },
+            id: { type: "integer", description: "The record's `id` in that dataset." },
+            field: { type: ["string", "null"], pattern: "^[A-Za-z][A-Za-z0-9_.[\\]]{0,99}$", description: "The field that is wrong, if known.", examples: ["branches[0].contacts"] },
+          },
+        },
+        reportDetails: { type: "string", minLength: 10, maxLength: 1000, description: "What is wrong. No patient names, contact details or health information.", examples: ["The phone number no longer works."] },
+      },
+    };
+    paths["/v2/reports"] = {
+      post: {
+        tags: ["Reports"],
+        summary: "Report wrong or old data",
+        description: "Open to everyone, 5 reports per minute per IP address. Reports are private: nobody can read them here. A report is only a lead: a person checks a source before the data changes.\n\nShow this note in your form: *Please don't include patient names, contact details or health information.*",
+        operationId: "sendReport",
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/NewReport" } } } },
+        responses: {
+          201: { description: "Saved.", content: { "application/json": { schema: { type: "object", required: ["reportID"], properties: { reportID: { type: "integer", examples: [1] } } } } } },
+          400: errorResponse("Something in the report is missing or wrong. The message says what."),
+          413: errorResponse("The report is too big."),
+          415: errorResponse("The body is not sent as JSON."),
+          429: errorResponse("Too many reports. Wait a minute."),
+          503: errorResponse("Reports are not available right now."),
+        },
+      },
+    };
+  }
+
   return {
     openapi: "3.1.0",
     // No jsonSchemaDialect: OpenAPI 3.1's default dialect already includes JSON Schema
@@ -194,13 +233,14 @@ export function buildOpenApi(datasets, schemas, version, { apiVersion = "v1" } =
     info: {
       title: intro.title,
       version: version ? version.slice(0, 7) : "local",
-      summary: "Public, read-only data on cancer care resources in one place.",
+      summary: `Public${apiVersion === "v1" ? ", read-only" : ""} data on cancer care resources in one place.`,
       description: [
         ...intro.note,
         "Data on cancer care resources: health and financial institutions, medical specialists, support groups and news.",
         "",
-        "- **Read-only, no keys.** Any website can read it (`Access-Control-Allow-Origin: *`).",
-        "- **Use a plain GET with no custom request headers.** The data files are static, and `OPTIONS` (CORS preflight) returns `405`.",
+        `- **${apiVersion === "v1" ? "Read-only, no keys" : "No keys"}.** Any website can read it (\`Access-Control-Allow-Origin: *\`).`,
+        ...(apiVersion === "v1" ? [] : ["- **One thing can be sent:** a report about wrong or old data, with `POST /v2/reports`."]),
+        "- **Read the data with a plain GET and no custom request headers.** The data files are static, and `OPTIONS` (CORS preflight) returns `405`.",
         "- **Errors** are JSON: `{ \"error\": { \"status\": 404, \"message\": \"…\" } }`.",
         "- Files are cached for 5 minutes. The source and change history are on GitHub.",
       ].join("\n"),
@@ -213,6 +253,7 @@ export function buildOpenApi(datasets, schemas, version, { apiVersion = "v1" } =
       { name: "Datasets", description: "The data files." },
       { name: "Schemas", description: "The rules each data file must pass." },
       { name: "Images", description: "Images used by the data." },
+      ...(apiVersion === "v1" ? [] : [{ name: "Reports", description: "Tell us about wrong or old data." }]),
     ],
     paths,
     components,

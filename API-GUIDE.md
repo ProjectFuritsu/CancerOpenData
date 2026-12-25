@@ -10,6 +10,7 @@ Everything an app needs beyond the [README](README.md): endpoints, images, respo
 - [Responses](#responses)
 - [Errors](#errors)
 - [Handling errors in your app](#handling-errors-in-your-app)
+- [Reporting wrong data](#reporting-wrong-data)
 - [Values that can be empty](#values-that-can-be-empty)
 
 ## Endpoints
@@ -28,7 +29,7 @@ Everything an app needs beyond the [README](README.md): endpoints, images, respo
 
 Each data file has a schema next to it: replace `Data.json` with `Data.schema.json`, for example `/Feeds/FeedsData.schema.json` (JSON Schema draft 2020-12). The short names `FinancialInsti` and `HealthInsti` are on purpose: use the paths exactly as written.
 
-**Use a plain GET with no custom request headers.** Any site can read the files (`Access-Control-Allow-Origin: *`). Cloudflare's static file layer doesn't answer CORS preflight (`OPTIONS` returns `405`), so adding headers like `Authorization` would make browsers block the request. Reading public JSON never needs them.
+**Read the data with a plain GET and no custom request headers.** Any site can read the files (`Access-Control-Allow-Origin: *`). Cloudflare's static file layer doesn't answer CORS preflight (`OPTIONS` returns `405`), so adding headers like `Authorization` would make browsers block the request. Reading public JSON never needs them.
 
 ## Images
 
@@ -86,7 +87,7 @@ A data file is an object with `$schema` (path to its schema) and one records key
 | `200` | The file or the list |
 | `304` | The file hasn't changed since your copy (sent `If-None-Match` with its ETag) |
 | `404` | No such file. Folders like `/Feeds/` aren't listed |
-| `405` | Any method other than GET or HEAD, including `OPTIONS` (see above) |
+| `405` | Any method other than GET or HEAD, including `OPTIONS` (see above). [`/v2/reports`](#reporting-wrong-data) has its own rules |
 | `500` | Something broke on the server. Try again later |
 
 Files are cached for 5 minutes (`Cache-Control: public, max-age=300`), and the list for 1 minute.
@@ -135,6 +136,38 @@ const { data, fromCache } = await loadDataset("/MedicalSpecialist/MedicalSpecial
 - **Don't retry `404`.** The path is wrong, so retrying won't help.
 - **Network errors and timeouts** (`TypeError`, `TimeoutError`) and `5xx` are worth one retry.
 - When `fromCache` is `true`, tell the user the data may be out of date.
+
+## Reporting wrong data
+
+Your app can let patients and caregivers report wrong or old data. They need no account. Developers can also use the [issue forms](https://github.com/ProjectFuritsu/CancerOpenData/issues/new/choose), but those are public.
+
+```js
+const res = await fetch(`${BASE}/v2/reports`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    reportItem: { dataset: "HealthInstitution", id: 3, field: "branches[0].contacts" },
+    reportDetails: "The phone number no longer works.",
+  }),
+});
+const body = await res.json();   // 201: { "reportID": 1 }
+if (!res.ok) showMessage(body.error.message);
+```
+
+| Field | Rule |
+|---|---|
+| `reportItem.dataset` | A v2 dataset name, as listed in `GET /v2/` |
+| `reportItem.id` | The `id` of a record that is in that dataset now |
+| `reportItem.field` | Optional. The field that is wrong: letters, numbers, `_`, `.`, `[` and `]`, up to 100 characters |
+| `reportDetails` | What is wrong, 10 to 1,000 characters |
+
+**Show this note next to the text box:** "Please don't include patient names, contact details or health information."
+
+- **Reports are private.** The sender gets only a `reportID`. Any other request to `/v2/reports` returns `401`.
+- **A report is only a lead.** A person checks a source before the data changes, so don't promise a fix.
+- **Limit:** about 5 reports per minute per IP address, then `429`. People on the same Wi-Fi can share an address. Don't retry by yourself; ask the user to try again later.
+- **Other errors:** `400` (the message says what is wrong), `413` (too big), `415` (not JSON), `503` (reports are not available).
+- How long reports are kept: [DATA-POLICY.md](DATA-POLICY.md).
 
 ## Values that can be empty
 

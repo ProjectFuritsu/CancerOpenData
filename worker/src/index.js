@@ -1,36 +1,15 @@
 // Cancer Open Data API.
 // Data files (/<Folder>/<File>.json, and /v2/<Folder>/<File>.json) are Workers Static
 // Assets: Cloudflare serves them directly with CORS and cache headers from dist/_headers.
-// This code runs only for "/" and "/v2/" (the dataset lists) and for requests no static
-// file matches.
+// This code runs only for "/" and "/v2/" (the dataset lists), "/v2/reports" (send a report)
+// and for requests no static file matches.
 //
 // Every response from this code is JSON with CORS headers, including errors:
 //   { "error": { "status": 404, "message": "Not found", "path": "/x" } }
 // so browser apps can always read what went wrong.
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Max-Age": "3600",
-};
-
-function json(status, body, extra = {}) {
-  return new Response(JSON.stringify(body, null, 2), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-      ...CORS,
-      ...extra,
-    },
-  });
-}
-
-function error(status, message, details = {}, extra = {}) {
-  return json(status, { error: { status, message, ...details } }, extra);
-}
+import { CORS, error, json } from "./http.js";
+import { handleReports } from "./reports.js";
 
 // prefix "" = v1 (/index.json), "/v2" = v2 (/v2/index.json).
 // Returns null when a v2 list isn't built, so the caller can answer 404.
@@ -53,6 +32,9 @@ async function datasetList(url, env, prefix = "") {
 async function handle(request, env) {
   const url = new URL(request.url);
 
+  if (url.pathname === "/v2/reports" || url.pathname.startsWith("/v2/reports/")) {
+    return handleReports(request, env, url);
+  }
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS });
   }

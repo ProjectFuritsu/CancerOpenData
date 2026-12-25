@@ -112,6 +112,16 @@ else
   echo "FAIL docs/ (status $docs_code)"; docs_ok=0
 fi
 
+# Reports from users must never be readable here.
+if [[ -d data-v2 ]]; then
+  rep_code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' "$PUBLIC_URL/v2/reports" 2>/dev/null || echo 000)
+  if [[ "$rep_code" == "401" ]]; then
+    echo "PASS v2/reports is private"
+  else
+    echo "FAIL v2/reports (status $rep_code, expected 401)"; docs_ok=0
+  fi
+fi
+
 total=${#FILES[@]}; bad=${#pending[@]}
 pre_text=$([[ $pre_ok == 1 ]] && echo OK || { [[ $pre_ok == 2 ]] && echo "not supported (warning)" || echo FAILED; })
 summary="**Smoke test** on \`$PUBLIC_URL\`: $((total - bad))/$total files OK, docs $([[ $docs_ok == 1 ]] && echo OK || echo FAILED), preflight $pre_text."
@@ -120,6 +130,6 @@ echo; echo "$summary"
 
 if (( bad > 0 || pre_ok == 0 || docs_ok == 0 )); then
   for file in "${pending[@]}"; do echo "::error title=Smoke test failed::$(url_path "$file")"; done
-  (( docs_ok == 0 )) && echo "::error title=Smoke test failed::docs/ or an openapi.json"
+  (( docs_ok == 0 )) && echo "::error title=Smoke test failed::docs/, an openapi.json or v2/reports"
   exit 1
 fi

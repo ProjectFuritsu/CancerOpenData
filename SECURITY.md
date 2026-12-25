@@ -22,6 +22,7 @@ We aim to reply within 7 days. Fixes go through a pull request, and we credit yo
 
 - The public API at `https://cancer-open-data.capillanesjohnfritz.workers.dev`: the Worker, the static files and their headers (CORS, cache, Content-Security-Policy).
 - The `/docs/` page.
+- User reports: `POST /v2/reports` and the private admin Worker (`worker/admin/`). Anything that lets someone read, change or delete reports without a login is serious.
 - The GitHub Actions workflows and the deploy setup, including how secrets are used.
 - Personal data in the data files that should not be public.
 
