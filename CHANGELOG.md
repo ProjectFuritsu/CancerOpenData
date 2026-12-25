@@ -16,6 +16,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- Apo View Hotel (Accommodation #13): map point changed from 7.0694497, 125.6052029 to 7.0694444, 125.6040085 (about 130 m west; Google Maps pin given by Fritz, 2026-12-25).
 - Davao Doctors Hospital, 118 E. Quirino Avenue: map point corrected from 7.0702828, 125.5928016 to 7.0703675, 125.6046491 (about 1.3 km east; Google Maps pin given by Fritz, 2026-12-25). Changed on the hospital's branch (HealthInstitution #2) and on 11 clinics in the same building (specialists 3, 9, 14–21 and 27).
 - Southern Philippines Medical Center (HealthInstitution #1): `bgImageURL` is now `/images/HealthInstitution/spmc.webp`, a photo of the SPMC building and sign taken by Fritz (no people in it; 720 × 405 WebP). It replaces `/images/HealthInstitution/spmc-cancer-institute.webp` in v2. That file stays, because the frozen v1 still uses it.
 - House of Hope (SupportGroups #2): `bgImageURL` is now `/images/SupportGroups/house-of-hope.webp`, a photo of its sign and building taken by Fritz (no people in it; 596 × 335 WebP, metadata removed). Was empty.
