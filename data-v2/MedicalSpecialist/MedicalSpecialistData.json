@@ -224,8 +224,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Integrated Health Ministries, Inc.",
           "location": "Madapo Hill, Davao City",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
@@ -390,8 +390,8 @@
           "clinicID": 1,
           "clinicName": "BROKENSHIRE MEDICAL CENTER",
           "location": "Madapo Hill, Davao City",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -644,8 +644,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Integrated Health Ministries, Inc.",
           "location": "Madapo Hill, Davao City",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": "Appointment only",
           "contacts": [],
           "schedule": [
@@ -1360,8 +1360,8 @@
           "clinicID": 2,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": null,
           "contacts": [
             {
@@ -1580,8 +1580,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": null,
           "contacts": [
             {
@@ -1614,8 +1614,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": null,
           "contacts": [
             {
@@ -1643,8 +1643,8 @@
           "clinicID": 1,
           "clinicName": "Brokenshire Medical Center",
           "location": "Brokenshire Heights, Madapo, Brgy. 8-A, Davao City, Philippines",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": null,
           "contacts": [
             {
@@ -1718,8 +1718,8 @@
           "clinicID": 2,
           "clinicName": "Brokenshire Integrated Health Ministries, Inc.",
           "location": "Madapo Hill, Davao City",
-          "latitude": 7.0836433,
-          "longitude": 125.6006496,
+          "latitude": 7.074078561868086,
+          "longitude": 125.59833746475259,
           "bookingType": "Walk-in and appointment",
           "contacts": [],
           "schedule": [
