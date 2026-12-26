@@ -4,7 +4,7 @@
     "title": "Accommodation",
     "description": "Places where cancer patients and their companions can stay near the hospitals.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-26",
     "recordCount": 7,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -143,8 +143,8 @@
           "branchName": null,
           "location": "Abreeza Ayala Business Park, J.P. Laurel Ave., Bajada, Davao City",
           "landmark": "Beside Abreeza Mall",
-          "latitude": 7.0894738,
-          "longitude": 125.6076706,
+          "latitude": 7.0894014,
+          "longitude": 125.6096283,
           "schedule": null,
           "contacts": []
         }
