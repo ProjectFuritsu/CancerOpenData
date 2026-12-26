@@ -16,6 +16,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- Seda Abreeza (Accommodation #6): map point corrected again, from 7.0894014, 125.6096283 to 7.0895397, 125.6102698 (about 70 m east; pin given by Fritz, 2026-12-26). Replaces the point set earlier the same day.
 - Acacia Hotel Davao (Accommodation #8): map point corrected from 7.0996126, 125.623302 to 7.0994927, 125.6280838 (about 530 m east; Google Maps pin given by Fritz, 2026-12-26).
 - Seda Abreeza (Accommodation #6): map point corrected from 7.0894738, 125.6076706 to 7.0894014, 125.6096283 (about 220 m east; Google Maps pin given by Fritz, 2026-12-26).
 - PhilHealth (FinancialInstitution #1), branch 1, Local Health Insurance Office (LHIO) Davao City, Bolton Ext.: map point corrected from 7.0655, 125.6128 to 7.0623783, 125.6074729 (about 680 m southwest; Google Maps pin given by Fritz, 2026-12-26).
