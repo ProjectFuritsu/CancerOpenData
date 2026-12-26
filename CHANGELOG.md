@@ -16,6 +16,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- Seda Abreeza (Accommodation #6): map point corrected from 7.0894738, 125.6076706 to 7.0894014, 125.6096283 (about 220 m east; Google Maps pin given by Fritz, 2026-12-26).
 - PhilHealth (FinancialInstitution #1), branch 1, Local Health Insurance Office (LHIO) Davao City, Bolton Ext.: map point corrected from 7.0655, 125.6128 to 7.0623783, 125.6074729 (about 680 m southwest; Google Maps pin given by Fritz, 2026-12-26).
 - Brokenshire Medical Center, Madapo: map point corrected from 7.0836433, 125.6006496 to 7.074078561868086, 125.59833746475259 (about 1.1 km south; Google Maps pin given by Fritz, 2026-12-25). Changed on the hospital's branch (HealthInstitution #3) and on 8 clinics in the same place (specialists 4, 6, 10, 18 and 22–25).
 - Rogen Inn (Accommodation #10): map point corrected from 7.0732165, 125.6023387 to 7.073249655207269, 125.60496331828949 (about 290 m east; pin given by Fritz, 2026-12-25).
