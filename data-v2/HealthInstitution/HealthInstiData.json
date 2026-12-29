@@ -4,7 +4,7 @@
     "title": "Hospitals",
     "description": "Hospitals with cancer services in Davao City: services, schedules, fees and the programs they accept.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "recordCount": 3,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -658,7 +658,7 @@
     {
       "id": 2,
       "name": "Davao Doctors Hospital",
-      "bgImageURL": "/images/HealthInstitution/davao-doc.jpg",
+      "bgImageURL": "",
       "sources": [
         "https://ddh.com.ph/",
         "https://ddh.com.ph/about-us/"
@@ -928,7 +928,7 @@
     {
       "id": 3,
       "name": "Brokenshire Medical Center",
-      "bgImageURL": "/images/HealthInstitution/brokenshire.jpg",
+      "bgImageURL": "",
       "sources": [
         "https://brokenshiremed.com/"
       ],

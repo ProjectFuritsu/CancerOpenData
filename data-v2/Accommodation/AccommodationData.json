@@ -4,7 +4,7 @@
     "title": "Accommodation",
     "description": "Places where cancer patients and their companions can stay near the hospitals.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-30",
     "recordCount": 7,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -18,7 +18,7 @@
     {
       "id": 4,
       "name": "Red Planet Davao",
-      "bgImageURL": "/images/Accommodation/red-planet-davao.webp",
+      "bgImageURL": "",
       "sources": [
         "https://www.redplanethotels.com/hotel/red-planet-davao",
         "https://bookingengine.redplanethotels.com/875/red-planet-davao"
@@ -68,7 +68,7 @@
     {
       "id": 5,
       "name": "Hop Inn Hotel Davao",
-      "bgImageURL": "/images/Accommodation/hop-inn-davao.webp",
+      "bgImageURL": "",
       "sources": [
         "https://www.hopinnhotel.com/our-hotels/hop-inn-davao",
         "https://reservations.hopinnhotel.com/9877885"
@@ -116,7 +116,7 @@
     {
       "id": 6,
       "name": "Seda Abreeza",
-      "bgImageURL": "/images/Accommodation/seda-abreeza.webp",
+      "bgImageURL": "",
       "sources": [
         "https://ayalalandhospitality.com/en/seda/hotels/seda-abreeza-davao",
         "https://ayalalandhospitality.com/en/seda/hotels/seda-abreeza-davao/contact-us",
@@ -208,7 +208,7 @@
     {
       "id": 8,
       "name": "Acacia Hotel Davao",
-      "bgImageURL": "https://acaciahotelsdavao-com.b-cdn.net/wp-content/uploads/2024/09/FACADE-PORTRAIT-1.jpg",
+      "bgImageURL": "",
       "sources": [
         "https://acaciahotelsdavao.com/",
         "https://acaciahotelsdavao.com/contact-us/",
