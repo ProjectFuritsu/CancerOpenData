@@ -5,7 +5,7 @@ The data in this repository (the JSON files in `data/`, and in `data-v2/` once v
 Credit is welcome but not required, for example: "Data: Cancer Open Data, https://github.com/ProjectFuritsu/CancerOpenData".
 
 **Not covered by CC0:**
-- Images in `images/`. Logos and photos belong to their owners and are used only to identify the institutions.
+- Images in `images/`. Each one belongs to its owner, unless it is marked as CC0 or public domain. Logos are used only to identify the institutions. New photos must follow the rules in [images/README.md](images/README.md).
 - The pages linked in `source` and `sources` fields. They belong to their publishers.
 - Names and logos of institutions, which may be trademarks.
 - The code (`scripts/`, `worker/`, `docs/`, workflows). It is under the [MIT License](LICENSE).

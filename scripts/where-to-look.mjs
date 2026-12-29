@@ -3,7 +3,7 @@
 export const empty = (v) => v === null || v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
 
 export const WHERE = {
-  bgImageURL: "the institution's own logo or photo, used with permission",
+  bgImageURL: "the institution's own logo, or a photo we took or one that is CC0 or public domain",
   imageURL: "a photo the doctor agreed to share (consent needed)",
   contacts: "the official website's contact page, the official Facebook page, or a phone call",
   branchName: "the official website or the office signboard",

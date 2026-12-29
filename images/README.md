@@ -10,7 +10,7 @@ Images here are served by the API at `/images/<Folder>/<file>`, for example
 | Doctor photo | `MedicalSpecialist/` | Square **1:1**, up to **800 × 800** px | `dr-<first>-<last>.webp`, e.g. `dr-felycette-gay-lapus.webp` |
 | Institution logo or building | `FinancialInstitution/`, `HealthInstitution/` | Wide **16:9**, up to **1200 × 675** px | `<name>.webp`, e.g. `philhealth.webp` |
 | Support group logo or photo | `SupportGroups/` | Wide **16:9**, up to **1200 × 675** px | `<name>.webp`, e.g. `amuma.webp` |
-| Place to stay photo | `Accommodation/` | Wide **16:9**, up to **1200 × 675** px | `<name>.webp`, e.g. `red-planet-davao.webp` |
+| Place to stay photo | `Accommodation/` | Wide **16:9**, up to **1200 × 675** px | `<name>.webp`, e.g. `sample-hotel.webp` |
 | Feed cover | `Feeds/` | Wide **16:9**, up to **1200 × 675** px | `feed-<id>.webp`, e.g. `feed-1.webp` |
 
 - **Format: WebP**, quality about 80. It is the smallest for the same quality, keeps transparency for logos, and works in every current browser.
@@ -34,5 +34,13 @@ Images here are served by the API at `/images/<Folder>/<file>`, for example
 ## Before you add a photo
 
 - **People:** only with their consent. Don't use placeholder or stock faces for real doctors: leave the field `""` and let the app show initials.
-- **Logos and photos from other sites:** only if you have permission (or the source allows reuse). Credit the source where needed.
+- **Photos:** only these are allowed:
+  - a photo taken by the maintainer;
+  - a photo you took and agree to release under CC0 1.0;
+  - a photo its owner marked as CC0 or public domain, or released as CC0 in writing. Permission only to "use it on your site" is not enough.
+- **Not allowed:** any other photo from the internet, even with credit or from an official site. This includes CC BY, CC BY-SA, NC and ND photos.
+- **Links count too:** the rule is the same for a photo hosted here and for an `https://` link to a photo on another site.
+- **Logos are the one exception:** an institution's own logo may be used only to identify it. It still belongs to its owner and is not under CC0.
+- **Say where it came from:** in the pull request and the [CHANGELOG](../CHANGELOG.md), write who took the photo, or give the source page, its license and the date you checked it.
+- **No photo that fits?** Leave the field `""`. Apps show an icon or initials.
 - Git keeps every version of every image forever, so compress first.

@@ -8,6 +8,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 
 ### Docs
 - New [DATA-POLICY.md](DATA-POLICY.md): how we keep data accurate, how long we keep it, how removals work, and a check log. v2 records are checked at least every 6 months (MILESTONES.md said monthly). README.md now says that not all data is word for word, and SECURITY.md lists v2 as live.
+- New image rule (decided by Fritz, 2026-12-30): photos must be our own, or CC0 or public domain. Logos are the one exception. See [images/README.md](images/README.md) and [LICENSE-DATA.md](LICENSE-DATA.md). The licenses stay the same: MIT for code, CC0 1.0 for data.
 
 ### Schema (breaking, v2 HealthInstitution)
 - Hospitals no longer have institution-level `contacts`: the field is removed from the HealthInstitution schema and data. All contacts are in `branches[].contacts`. The Facebook pages of Davao Doctors Hospital (#2) and Brokenshire Medical Center (#3) moved there (same values); SPMC had none left. Apps that read `healthInsti[].contacts` must read `branches[].contacts` instead. FinancialInstitution and Accommodation keep their institution `contacts`.
@@ -16,6 +17,7 @@ Dates are Philippine time (UTC+8). See [MILESTONES.md](MILESTONES.md) for the bi
 - New `GET /curation.json`: how the data is curated, for curators and developers (not patients). Counts from the v2 data at build time (records, where sources come from by website kind, how many values are given per field, hardest fields with where to look) plus the process, rules, realities and open problems written in `docs/curation.json`. `GET /` and `GET /v2/` link it as `curation`.
 
 ### Data
+- 8 photos removed from v2 because they do not fit the new image rule (we have no record that their owners released them as CC0): `bgImageURL` is now empty for Red Planet Davao, Hop Inn Davao, Seda Abreeza and Acacia Hotel Davao (Accommodation #4, #5, #6, #8), Davao Doctors Hospital and Brokenshire Medical Center (HealthInstitution #2, #3), and Feeds #1 and #2. Apps should show their fallback, like an icon. The 5 copies hosted by this API are deleted, so their old `/images/…` links now return 404. v1 is frozen and not changed.
 - Seda Abreeza (Accommodation #6): map point corrected again, from 7.0894014, 125.6096283 to 7.0895397, 125.6102698 (about 70 m east; pin given by Fritz, 2026-12-26). Replaces the point set earlier the same day.
 - Acacia Hotel Davao (Accommodation #8): map point corrected from 7.0996126, 125.623302 to 7.0994927, 125.6280838 (about 530 m east; Google Maps pin given by Fritz, 2026-12-26).
 - Seda Abreeza (Accommodation #6): map point corrected from 7.0894738, 125.6076706 to 7.0894014, 125.6096283 (about 220 m east; Google Maps pin given by Fritz, 2026-12-26).
