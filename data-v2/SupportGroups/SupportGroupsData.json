@@ -4,7 +4,7 @@
     "title": "Support groups",
     "description": "Cancer support groups for patients, survivors and families.",
     "apiVersion": "v2",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2027-01-01",
     "recordCount": 2,
     "coverage": "Davao City, Philippines",
     "language": "en",
@@ -52,8 +52,8 @@
       "socmedURL": "https://www.facebook.com/kidsofhopeorg",
       "bgImageURL": "/images/SupportGroups/house-of-hope.webp",
       "location": "Southern Philippines Medical Center Compound, J. P. Laurel Avenue, Poblacion Buhangin, Davao City, Davao del Sur 8000",
-      "latitude": 7.0988565,
-      "longitude": 125.6158224,
+      "latitude": 7.098880851148699,
+      "longitude": 125.6182287955609,
       "founders": [
         "Mae Dolendo"
       ],
